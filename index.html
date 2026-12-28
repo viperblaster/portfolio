@@ -1081,6 +1081,7 @@ html[data-th="sand"] .bit{opacity:.86}
 .bit svg>*{stroke-dasharray:1 1.1;stroke-dashoffset:1.1;animation:bit-in .75s cubic-bezier(.5,0,.15,1) forwards}
 .bit svg>:nth-child(2){animation-delay:.1s}.bit svg>:nth-child(3){animation-delay:.2s}.bit svg>:nth-child(4){animation-delay:.28s}.bit svg>:nth-child(n+5){animation-delay:.36s}
 .bit svg>.s{stroke:none;fill:currentColor;stroke-dasharray:none;opacity:0;animation:bit-fade .3s .45s forwards}
+.bit svg>.n{fill:var(--bg)}
 .bit svg>text{font:500 15px "Barlow Semi Condensed",sans-serif}
 .bit.out svg>*{animation:bit-out .5s cubic-bezier(.6,0,.8,.4) forwards}
 .bit.out svg>.s{opacity:1;animation:bit-hide .25s forwards}
@@ -3371,7 +3372,7 @@ html[data-th="sand"] .bit{opacity:.86}
   /* the walls are ruled in the first time the plan is seen */
   (function(){var b=$('#plan'); if(!b||!('IntersectionObserver' in window)||mo.rm()) return; b.classList.add('wait'); var o=new IntersectionObserver(function(e){if(e.some(function(x){return x.isIntersecting})){b.classList.remove('wait');o.disconnect()}},{rootMargin:'0px 0px -22% 0px'}); o.observe(b)})();
 
-  /* architectural symbols pop up at random, only where the page is empty, only on the shared pages */
+  /* small line drawings from each craft pop up at random, only where the page is empty, only on the shared pages */
   (function(){
     if(!document.body.animate) return;
     var M=$('#main'), box=document.createElement('div'); box.id='bits'; box.setAttribute('aria-hidden','true'); M.insertBefore(box,M.firstChild);
@@ -3397,7 +3398,55 @@ html[data-th="sand"] .bit{opacity:.86}
       /* basin */ [66,52,1,p('M6 6H60V46H6Z')+p('M14 26C14 14 52 14 52 26C52 42 14 42 14 26Z')+c(33,28,2)+p('M33 6V15')],
       /* car, from above */ [116,60,1,p('M12 14C6 22 6 38 12 46C30 52 88 52 104 46C112 38 112 22 104 14C88 8 30 8 12 14Z')+p('M34 14C28 24 28 36 34 46M78 14C86 24 86 36 78 46')+p('M34 14H78M34 46H78')]
     ];
-    var SH={home:1,work:1,about:1,contact:1}, live=[], bag=[], tm=0, epoch=0;
+    var F={
+      arch:B,
+      code:[
+        /* tag */ [88,54,0,p('M26 9L8 27L26 45M62 9L80 27L62 45')+p('M51 5L37 49')],
+        /* terminal */ [100,70,0,p('M5 5H95V65H5Z')+p('M5 18H95')+c(13,11.5,1.8)+c(21,11.5,1.8)+c(29,11.5,1.8)+p('M16 31L27 39L16 47M34 48H54')],
+        /* branch */ [62,92,0,c(16,14,8)+c(16,78,8)+c(46,30,8)+p('M16 22V70')+p('M46 38C46 58 16 50 16 66')],
+        /* braces */ [92,58,0,p('M26 6C14 6 20 26 8 29C20 32 14 52 26 52M66 6C78 6 72 26 84 29C72 32 78 52 66 52')+c(34,30,1.8)+c(46,30,1.8)+c(58,30,1.8)]
+      ],
+      ai:[
+        /* network */ [116,88,0,p('M14 24L56 12M14 24L56 44M14 24L56 76M14 64L56 12M14 64L56 44M14 64L56 76')+p('M56 12L100 44M56 44L100 44M56 76L100 44')+c(14,24,6,'n')+c(14,64,6,'n')+c(56,12,6,'n')+c(56,44,6,'n')+c(56,76,6,'n')+c(100,44,8,'n')],
+        /* chip */ [80,80,0,p('M18 18H62V62H18Z')+p('M28 18V7M40 18V7M52 18V7M28 73V62M40 73V62M52 73V62M18 28H7M18 40H7M18 52H7M73 28H62M73 40H62M73 52H62')+t(40,45.5,'AI')],
+        /* prompt */ [92,76,0,p('M6 6H86V54H38L24 69V54H6Z')+p('M46 14C47 26 50 29 62 30C50 31 47 34 46 46C45 34 42 31 30 30C42 29 45 26 46 14Z')],
+        /* workflow */ [132,62,0,p('M5 20H35V42H5Z')+p('M35 31C48 31 46 14 60 14M35 31C48 31 46 48 60 48')+p('M60 5H88V23H60ZM60 39H88V57H60Z')+p('M88 14C102 14 98 31 110 31M88 48C102 48 98 31 110 31')+c(118,31,8)]
+      ],
+      music:[
+        /* drum and sticks */ [96,88,0,c(42,48,32)+c(42,48,26)+p('M30 52L84 8M50 58L90 26')+c(28.5,53.2,2.6)+c(48,59.6,2.6)],
+        /* waveform */ [128,50,0,p('M6 25H122')+p('M14 20V30M22 14V36M30 18V32M38 8V42M46 4V46M54 14V36M62 20V30M70 11V39M78 5V45M86 12V38M94 18V32M102 13V37M110 21V29')],
+        /* beamed notes */ [66,72,0,p('M22 56V14L56 7V49')+p('M22 24L56 17')+'<ellipse class="s" cx="14.5" cy="57" rx="8.6" ry="6.4" transform="rotate(-20 14.5 57)"/><ellipse class="s" cx="48.5" cy="50" rx="8.6" ry="6.4" transform="rotate(-20 48.5 50)"/>'],
+        /* faders */ [84,88,0,p('M6 6H78V82H6Z')+p('M22 16V72M42 16V72M62 16V72')+p('M15 50H29V58H15ZM35 26H49V34H35ZM55 40H69V48H55Z','n')],
+        /* keys */ [116,62,0,p('M5 5H111V57H5Z')+p('M20 36V57M35 36V57M50 5V57M65 36V57M80 36V57M95 36V57')+p('M15.500 5H24.500V36H15.500ZM30.500 5H39.500V36H30.500ZM60.500 5H69.500V36H60.500ZM75.500 5H84.500V36H75.500ZM90.500 5H99.500V36H90.500Z','s')],
+        /* headphones */ [80,80,0,p('M12 52V42C12 4 68 4 68 42V52')+p('M8 48H20V72H8ZM60 48H72V72H60Z')]
+      ],
+      design:[
+        /* bezier */ [120,72,0,p('M12 60C30 6 90 6 108 60')+p('M12 60L34 12M108 60L86 12')+p('M8 56H16V64H8ZM104 56H112V64H104Z','s')+c(34,12,3.4)+c(86,12,3.4)],
+        /* pen nib */ [60,92,0,p('M30 6L50 50L42 70H18L10 50Z')+p('M30 6V44')+c(30,48,4)+p('M18 75H42V87H18Z')],
+        /* selection */ [104,72,0,p('M9 9H95V63H9Z')+p('M5 5H13V13H5ZM91 5H99V13H91ZM5 59H13V67H5ZM91 59H99V67H91Z','n')+p('M42 50L52 22L62 50M45.500 41H58.500')],
+        /* three inks */ [84,80,0,c(42,28,22)+c(29,50,22)+c(55,50,22)],
+        /* grid */ [76,76,0,p('M6 6H70V70H6Z')+p('M6 6L70 70M70 6L6 70')+p('M27.300 6V70M48.700 6V70M6 27.300H70M6 48.700H70')]
+      ],
+      film:[
+        /* clapper */ [96,82,0,p('M8 32H88V76H8Z')+p('M8 30L6 18L84 5L86 17Z')+p('M24 15L30 26M42 12L48 23M60 9L66 20')+p('M8 46H88M36 46V76M62 46V76')],
+        /* cine camera */ [116,96,0,c(32,20,14)+c(62,20,14)+p('M16 36H78V62H16Z')+p('M78 44L100 34V64L78 54')+p('M47 62L28 91M47 62V91M47 62L66 91')],
+        /* film strip */ [128,50,0,p('M5 5H123V45H5Z')+p('M5 14H123M5 36H123M44 14V36M84 14V36')+p('M12 9.500H18M28 9.500H34M44 9.500H50M60 9.500H66M76 9.500H82M92 9.500H98M108 9.500H114M12 40.500H18M28 40.500H34M44 40.500H50M60 40.500H66M76 40.500H82M92 40.500H98M108 40.500H114')]
+      ],
+      edit:[
+        /* timeline */ [136,70,0,p('M5 16H131M5 10V16M23 12V16M41 12V16M59 10V16M77 12V16M95 12V16M113 10V16M131 12V16')+p('M5 25H50V41H5ZM54 25H88V41H54ZM92 25H131V41H92Z')+p('M5 47H72V63H5ZM76 47H118V63H76Z')+p('M66 5V67')+p('M61 3H71V9L66 14L61 9Z','s')],
+        /* cut */ [96,60,0,c(16,16,9)+c(16,44,9)+p('M23.500 21L74 48M23.500 39L74 12')+p('M80 30H92')],
+        /* keyframes */ [120,62,0,p('M14 48C54 48 62 14 106 14')+p('M14 41L21 48L14 55L7 48ZM106 7L113 14L106 21L99 14Z','n')+p('M14 58H106')],
+        /* timecode */ [116,48,0,p('M5 5H111V31H5Z')+t(58,23.5,'00:02:14:08')+p('M5 41H111')+c(48,41,3.6,'n')]
+      ],
+      photo:[
+        /* camera */ [100,74,0,p('M6 20H30L37 9H63L70 20H94V68H6Z')+c(50,43,18)+c(50,43,10)+p('M78 29H86')],
+        /* aperture */ [84,84,0,c(42,42,36)+p('M58.4 46.4L29.2 75.6M46.4 58.4L6.5 47.7M30.0 54.0L19.3 14.1M25.6 37.6L54.8 8.4M37.6 25.6L77.5 36.3M54.0 30.0L64.7 69.9')],
+        /* viewfinder */ [108,76,0,p('M6 22V6H22M86 6H102V22M102 54V70H86M22 70H6V54')+p('M42 28H66V48H42Z')+p('M54 34V42M50 38H58')+t(54,67,'f/1.4')],
+        /* 35mm roll */ [104,66,0,p('M10 12H44V58H10Z')+p('M20 12V5H34V12M14 58V62H40V58')+p('M44 18H98V52H44')+p('M52 23H57M64 23H69M76 23H81M88 23H93M52 47H57M64 47H69M76 47H81M88 47H93')],
+        /* softbox */ [84,100,0,p('M12 6L52 14V44L12 52Z')+p('M52 22L68 26V34L52 37')+p('M60 36V74M60 74L40 95M60 74V95M60 74L80 95')]
+      ]
+    };
+    var SH={home:1,work:1,about:1,contact:1}, live=[], bag={}, turn=[], last='', tm=0, epoch=0;
     var WHOLE='.kv,.ir,.row,.sec-h,.sk,img,.sc,.kt,#plan-svg,.fld,.cs-item,.tgrp>div,.four>div,.steps li,.btn,.chip,button,input,select,textarea,.di,.card,hr';
     function busy(){
       var H=innerHeight, out=[], sec=$$('.page').filter(function(x){return !x.hidden})[0]; if(!sec) return null;
@@ -3407,11 +3456,16 @@ html[data-th="sand"] .bit{opacity:.86}
       add($('.hd').getBoundingClientRect()); live.forEach(function(b){add(b.getBoundingClientRect())});
       return {r:out,s:sec.getBoundingClientRect()};
     }
-    function next(){if(!bag.length) bag=B.map(function(_,i){return i}).sort(function(){return Math.random()-.5}); return B[bag.pop()]}
+    function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=a[i];a[i]=a[j];a[j]=x} return a}
+    /* take the crafts in turn, so neighbours are never two of a kind; architecture comes round twice */
+    function next(){
+      if(!turn.length){turn=mix(Object.keys(F).concat('arch')); for(var i=turn.length-1;i>0;i--) if(turn[i]===turn[i-1]){var x=turn[i];turn[i]=turn[(i+3)%turn.length];turn[(i+3)%turn.length]=x} if(turn[turn.length-1]===last) turn.unshift(turn.pop())}
+      var f=last=turn.pop(); if(!bag[f]||!bag[f].length) bag[f]=mix(F[f].map(function(_,i){return i})); return F[f][bag[f].pop()];
+    }
     function pop(){
       var W=innerWidth, max=W<760?1:W<1200?2:3; if(live.length>=max) return;
       var o=busy(); if(!o) return;
-      var b=next(), k=(W<760?.72:Math.max(.9,Math.min(1.7,W/1440)))*(.85+Math.random()*.4), turn=b[2]?Math.floor(Math.random()*4)*90:0, side=turn%180?1:0, w=b[side]*k, h=b[1-side]*k, pad=W<760?10:18, i, x, y;
+      var b=next(), k=(W<760?.72:Math.max(.9,Math.min(1.7,W/1440)))*(.85+Math.random()*.4), rot=b[2]?Math.floor(Math.random()*4)*90:0, side=rot%180?1:0, w=b[side]*k, h=b[1-side]*k, pad=W<760?10:18, i, x, y;
       var top=Math.max(o.s.top,64), bot=Math.min(o.s.bottom,innerHeight);
       for(i=0;i<46;i++){
         x=pad+Math.random()*(W-w-pad*2); y=top+pad+Math.random()*(bot-top-h-pad*2); if(bot-top<h+pad*2) return;
@@ -3419,7 +3473,7 @@ html[data-th="sand"] .bit{opacity:.86}
       }
       if(i===46) return;
       var q=box.getBoundingClientRect(), e=document.createElement('div'), bw=b[0]*k, bh=b[1]*k; e.className='bit';
-      e.style.cssText='left:'+(x-q.left+(w-bw)/2).toFixed(1)+'px;top:'+(y-q.top+(h-bh)/2).toFixed(1)+'px;width:'+bw.toFixed(1)+'px;height:'+bh.toFixed(1)+'px;transform:rotate('+turn+'deg)';
+      e.style.cssText='left:'+(x-q.left+(w-bw)/2).toFixed(1)+'px;top:'+(y-q.top+(h-bh)/2).toFixed(1)+'px;width:'+bw.toFixed(1)+'px;height:'+bh.toFixed(1)+'px;transform:rotate('+rot+'deg)';
       e.innerHTML='<svg viewBox="0 0 '+b[0]+' '+b[1]+'">'+b[3]+'</svg>'; box.appendChild(e); live.push(e);
       mo.anim(e,[{scale:'.7'},{scale:'1'}],{duration:620,easing:mo.SPR});
       setTimeout(function(){drop(e)},4200+Math.random()*4200);
